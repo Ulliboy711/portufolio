@@ -204,7 +204,6 @@ p {
   position: absolute;
   border-radius: inherit;
   filter: grayscale(1) contrast(1.1);
-  mix-blend-mode: multiply;
 }
 .portrait b {
   position: absolute;
