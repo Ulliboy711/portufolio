@@ -574,6 +574,6 @@ function Order({
 }
 createRoot(document.getElementById("root")!).render(
   <Suspense fallback={<progress />}>
-    {path === "/admin" ? <Admin /> : <App />}
+    {path === "/admin" && (configured || import.meta.env.DEV) ? <Admin /> : <App />}
   </Suspense>,
 );

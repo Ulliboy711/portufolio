@@ -1,4 +1,4 @@
-# Ulliboy Botirov · Portfolio V2
+# Ulliboy Botirov · Portfolio
 
 React, TypeScript va Vite asosida tayyorlangan uch tilli portfolio. Asosiy til o‘zbekcha. Inglizcha va ruscha variantlar menyudan tanlanadi.
 
@@ -46,7 +46,7 @@ Buyurtma bazada saqlangach, Telegramga yuborish urinishi bajariladi. Bildirishno
 
 ## Cloudflare Workers
 
-Build buyrug‘i npm run build. Tayyor katalog dist. Wrangler konfiguratsiyasi yangi ulliboy-portfolio-v2 nomidan foydalanadi. Alohida test manzilida loyiha sahifasini yangilash, egasi bilan kirish, qoralama va nashr, sinov buyurtmasi va Telegram xabarini tekshiring. Keyin asosiy domenni ulang.
+Build buyrug‘i npm run build. Tayyor katalog dist. Wrangler konfiguratsiyasi mavjud ulliboy-portfolio nomidan foydalanadi. Alohida test manzilida loyiha sahifasini yangilash, egasi bilan kirish, qoralama va nashr, sinov buyurtmasi va Telegram xabarini tekshiring. Keyin asosiy domenni ulang.
 
 ## Kontent
 
