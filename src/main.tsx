@@ -19,7 +19,9 @@ import "./style.css";
 const Admin = lazy(() => import("./Admin"));
 const Games = lazy(() => import("./Games"));
 const path = location.pathname.replace(/\/$/, "");
-const lang = Number(localStorage.lang) || 0;
+const lang = ["0", "1", "2"].includes(localStorage.lang)
+  ? Number(localStorage.lang)
+  : 0;
 export const t = (s: string) => s.split("|")[lang] || s.split("|")[0];
 document.documentElement.lang = ["uz", "en", "ru"][lang];
 function App() {
@@ -151,6 +153,11 @@ export function Portfolio({
               {project.status} · {project.stack} {project.duration}
             </p>
             <img src={safe(project.image)} />
+            {initial.projects.some((x) => x.image === project.image) && (
+              <small>
+                {t("Tasviriy muqova|Illustrative cover|Иллюстрация")}
+              </small>
+            )}
             <h2>{t(project.subtitle)}</h2>
             <p>{t(project.description)}</p>
             <p>{t(project.result)}</p>
