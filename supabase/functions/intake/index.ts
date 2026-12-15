@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 const env = (key: string) => Deno.env.get(key) || "";
-const origin = env("SITE_ORIGIN");
+const origin = env("SITE_ORIGIN") || "https://ulliboy-portfolio.azizbekulliboyer.workers.dev";
 const headers = {
   "Access-Control-Allow-Origin": origin,
   "Access-Control-Allow-Headers":
@@ -62,35 +62,6 @@ Deno.serve(async (req) => {
       .from("orders")
       .insert({ name, contact, summary, note });
     if (saved.error) return reply(500);
-    const token = env("TELEGRAM_BOT_TOKEN"),
-      chat_id = env("TELEGRAM_CHAT_ID");
-    if (token && chat_id) {
-      try {
-        const res = await fetch(
-          "https://api.telegram.org/bot" + token + "/sendMessage",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              chat_id,
-              text: [
-                "Yangi buyurtma",
-                name,
-                contact,
-                summary,
-                note,
-                origin + "/admin",
-              ].join("\n"),
-              link_preview_options: { is_disabled: true },
-            }),
-            signal: AbortSignal.timeout(4000),
-          },
-        );
-        if (!res.ok) console.warn("Telegram", res.status);
-      } catch {
-        console.warn("Telegram unavailable");
-      }
-    }
     return reply(200);
   } catch {
     return reply(400);
