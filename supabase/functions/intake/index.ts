@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 const env = (key: string) => Deno.env.get(key) || "";
-const origin = env("SITE_ORIGIN") || "https://ulliboy-portfolio.azizbekulliboyer.workers.dev";
+const origin = env("SITE_ORIGIN") || "https://ulliboy-portfolio.botirovulliboy.workers.dev";
 const headers = {
   "Access-Control-Allow-Origin": origin,
   "Access-Control-Allow-Headers":
